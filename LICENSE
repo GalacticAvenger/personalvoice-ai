@@ -1,0 +1,54 @@
+MIT License
+
+Copyright (c) 2026 PersonalVoice AI Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+THIRD-PARTY LICENSES
+
+This software uses the following open-source libraries, each with their own licenses:
+
+- PyTorch (BSD-3-Clause): https://github.com/pytorch/pytorch/blob/master/LICENSE
+- Transformers (Apache-2.0): https://github.com/huggingface/transformers/blob/main/LICENSE
+- Unsloth (Apache-2.0): https://github.com/unslothai/unsloth/blob/main/LICENSE
+- Streamlit (Apache-2.0): https://github.com/streamlit/streamlit/blob/develop/LICENSE
+- FastAPI (MIT): https://github.com/tiangolo/fastapi/blob/master/LICENSE
+- Rich (MIT): https://github.com/Textualize/rich/blob/master/LICENSE
+
+---
+
+RESPONSIBLE USE DISCLAIMER
+
+This tool is designed for personal productivity and creative assistance. Users are
+solely responsible for ensuring their use complies with:
+
+1. Academic integrity policies if used in educational contexts
+2. Terms of service for any platforms where generated content is posted
+3. Applicable laws and regulations regarding AI-generated content disclosure
+4. Ethical guidelines in professional and personal communications
+
+The maintainers of PersonalVoice AI do not endorse or encourage:
+- Deception or misrepresentation of AI-generated content as human-written
+- Violation of academic honesty policies
+- Automated content generation for spam or manipulation
+- Any use that violates platform terms of service or applicable laws
+
+By using this software, you agree to use it responsibly and ethically.

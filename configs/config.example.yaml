@@ -1,0 +1,165 @@
+# PersonalVoice AI Configuration
+# Copy this to config.yaml and customize
+
+# Google Drive Settings
+google_drive:
+  credentials_file: "configs/credentials.json"  # OAuth2 credentials from Google Cloud Console
+  folder_ids:  # List of Drive folder IDs to ingest (right-click folder → Share → Copy link → extract ID)
+    - "EXAMPLE_FOLDER_ID_1"
+    - "EXAMPLE_FOLDER_ID_2"
+  file_types: [".txt", ".docx", ".pdf", ".doc"]
+  max_files: 1000  # Safety limit
+  export_format: "text/plain"  # For Google Docs
+
+# Preprocessing
+preprocessing:
+  min_text_length: 50  # Skip texts shorter than this (words)
+  max_text_length: 10000  # Split longer texts
+  remove_signatures: true
+  remove_headers_footers: true
+  deduplicate_threshold: 0.9  # Cosine similarity threshold
+  anonymize_pii: true  # Replace names, emails, phone numbers
+
+  # Regex patterns to remove (customize for your writing)
+  remove_patterns:
+    - "^Best regards,.*$"
+    - "^Sent from my iPhone.*$"
+    - "^On .* wrote:.*$"  # Email threads
+
+# Dataset Creation
+dataset:
+  format: "alpaca"  # Options: alpaca, sharegpt, raw
+  train_test_split: 0.9
+  synthetic_instructions: true  # Use LLM to generate instructions
+  instruction_model: "meta-llama/Llama-3.1-70B-Instruct"  # For synthetic generation
+  max_samples: 5000
+
+  # Style categorization (optional)
+  categorize_styles:
+    enabled: false
+    categories:
+      - "professional_email"
+      - "casual_message"
+      - "technical_writing"
+      - "creative_writing"
+
+# Training Configuration
+training:
+  # Base Model
+  base_model: "meta-llama/Llama-3.1-8B-Instruct"
+  # Alternatives: "mistralai/Mistral-Nemo-Instruct-2407", "Qwen/Qwen2.5-14B-Instruct"
+
+  # LoRA Settings
+  lora_rank: 64
+  lora_alpha: 128  # Typically 2x rank
+  lora_dropout: 0.05
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+
+  # Quantization
+  load_in_4bit: true
+  bnb_4bit_compute_dtype: "bfloat16"
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_use_double_quant: true
+
+  # Training Hyperparameters
+  num_epochs: 2
+  batch_size: 2
+  gradient_accumulation_steps: 8  # Effective batch size = 16
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.1
+  max_seq_length: 4096
+  weight_decay: 0.01
+
+  # Optimization
+  optimizer: "adamw_8bit"
+  scheduler: "cosine"
+  gradient_checkpointing: true
+  fp16: false
+  bf16: true
+
+  # Logging & Checkpointing
+  logging_steps: 10
+  save_steps: 100
+  eval_steps: 100
+  save_total_limit: 3
+  output_dir: "models/adapters"
+
+  # Experiment Tracking
+  wandb:
+    enabled: false
+    project: "personalvoice-ai"
+    run_name: "lora-training"
+
+# Inference Settings
+inference:
+  adapter_path: "models/adapters/best"
+  device: "cuda"  # cuda, cpu, mps (Apple Silicon)
+  load_in_8bit: false  # Set true if limited VRAM
+
+  # Generation Parameters
+  temperature: 0.9  # Higher = more creative
+  top_p: 0.95
+  top_k: 50
+  repetition_penalty: 1.1
+  max_new_tokens: 2048
+  do_sample: true
+
+  # Prompt Template
+  system_prompt: |
+    You are an AI assistant that writes exactly in the user's personal tone and style.
+    Match their vocabulary, sentence structure, formality level, humor, and quirks precisely.
+    Do not sound like a generic AI - be authentic to the individual's voice.
+
+  user_prompt_template: |
+    Context/request: {user_input}
+
+    {retrieved_examples}
+
+    Write a response in my exact personal style:
+
+# RAG Settings (Optional)
+rag:
+  enabled: false
+  vector_db: "chroma"  # chroma, faiss
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  top_k_retrieval: 3
+  similarity_threshold: 0.7
+  db_path: "data/vector_db"
+
+# Humanization (Optional Post-Processing)
+# Style-naturalness pass, not a detection-evasion tool. Varies the rhythm and
+# openings of generated text to better match human burstiness.
+humanization:
+  enabled: false
+  methods:
+    - "vary_sentence_starters"
+    - "adjust_burstiness"
+  opener_probability: 0.05       # fraction of sentences that gain a mild opener
+  merge_short_sentences: true
+  strip_redundant_fillers: true
+  target_burstiness_std: 8.0     # target stdev of sentence length in words
+
+# Evaluation
+evaluation:
+  detectors:
+    - name: "GPTZero"
+      api_key: "YOUR_API_KEY"  # Optional
+    - name: "Originality.ai"
+      api_key: "YOUR_API_KEY"
+    - name: "ZeroGPT"
+      api_key: null  # Free version
+
+  metrics:
+    - "perplexity"
+    - "bertscore"
+    - "style_similarity"
+
+  human_eval:
+    num_samples: 50
+    comparison_mode: "blind_ab"  # Compare generated vs. your text
+
+# Privacy & Security
+privacy:
+  local_only: true  # Never send data to external APIs (except opt-in evaluation)
+  encrypt_storage: false  # Encrypt raw data at rest (requires passphrase)
+  auto_delete_raw: false  # Delete raw files after processing

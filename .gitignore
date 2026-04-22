@@ -1,0 +1,84 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/a
+venv.bak/
+
+# IDEs
+.vscode/
+.idea/
+.claude/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Project Specific
+data/raw/*
+data/processed/*
+data/datasets/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/datasets/.gitkeep
+
+models/base/*
+models/adapters/*
+!models/base/.gitkeep
+!models/adapters/.gitkeep
+
+# Credentials & Secrets
+configs/config.yaml
+configs/credentials.json
+.env
+.env.local
+*.pickle
+
+# Logs & Outputs
+logs/
+*.log
+wandb/
+outputs/
+checkpoints/
+training.log
+
+# Generation/evaluation outputs (large, reproducible)
+generated.jsonl
+reference.jsonl
+prompts.jsonl
+results.json
+eval/ab/
+eval/*.json
+eval/*.jsonl
+eval/run.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
